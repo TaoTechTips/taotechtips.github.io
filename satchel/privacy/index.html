@@ -50,7 +50,7 @@
 <body>
 <main>
 <h1>Satchel privacy policy</h1>
-<p class="date">Effective 8 November 2026</p>
+<p class="date">Effective 12 December 2026</p>
 
 <p>Satchel is an Android app for saving text you reuse and pasting it into other apps. It's made by
 Taofeek Isiaka-Aliagan ("I" below). This page explains what Satchel does with your information.</p>
@@ -61,13 +61,17 @@ Taofeek Isiaka-Aliagan ("I" below). This page explains what Satchel does with yo
   <li>Satchel has no account, no ads and no analytics.</li>
   <li>Satchel can't connect to the internet: it doesn't have Android's internet permission.</li>
   <li>I never receive your snippets or anything else you do in Satchel.</li>
-  <li>Satchel Pro is one optional purchase, handled by Google Play.</li>
+  <li>Satchel Pro is optional, bought once or by the month, and handled by Google Play.</li>
 </ul>
 
 <h2>What Satchel stores</h2>
 <p>The snippets you save (their text, title, folder, tags, whether they're pinned, and when and how
 often you used them) and your settings. They're kept in Satchel's private storage on your phone,
 which other apps can't read.</p>
+<p>For Time saved, Satchel also keeps how many times you pasted or copied text from it and how many
+characters that was, in total and for each day of about the last nine weeks, and your typing speed
+if you take the typing test and choose to use the result. These are only numbers: none of your text
+is in them.</p>
 <p>With Satchel Pro, Satchel also stores:</p>
 <ul>
   <li>the apps you chose for each folder, so the bubble can open that folder over them;</li>
@@ -75,30 +79,45 @@ which other apps can't read.</p>
     paste there most. Settings → Pasting has a switch to stop this and a button to erase it;</li>
   <li>whether Satchel Pro has been bought.</li>
 </ul>
+<p>Pictures you add (Satchel Pro) are kept as files in the same private storage. Satchel keeps each
+picture exactly as it was given, so any details stored inside the file, such as where and when a
+photo was taken, stay in it and go with it wherever you paste, share or export it. Satchel itself
+reads none of them except which way up the picture goes.</p>
 
-<h2>How text gets into Satchel</h2>
-<p>When you put it there: by typing it, sharing text to Satchel, selecting text and tapping
-"Save to Satchel", tapping the Save copied widget, or importing a backup file. With Satchel Pro you
-can also turn on auto-save, which saves text you copy in other apps (see "Auto-save copied text"
-below). Apart from auto-save, Satchel doesn't capture anything automatically.</p>
+<h2>How text and pictures get into Satchel</h2>
+<p>When you put them there: by typing text, sharing text to Satchel, selecting text and tapping
+"Save to Satchel", tapping Save copied (the widget, or the button in the bubble), or importing a
+backup file. With Satchel Pro you can also turn on auto-save, which saves text you copy in other
+apps (see "Auto-save copied text" below). Apart from auto-save, Satchel doesn't capture anything
+automatically.</p>
+<p>With Satchel Pro you can add pictures: one you pick in Android's photo picker, pictures you share
+to Satchel, or a picture you copied, with Save copied. Satchel doesn't ask for access to your photos
+and can't see them: it gets only the pictures you pick or share.</p>
 
-<h2>Direct paste</h2>
-<p>Direct paste uses Android's accessibility service to put a snippet straight into the text box
-you're typing in. It's off until you turn it on, and Satchel explains it and asks you first.</p>
-<p>When you tap a snippet in the bubble, and only then, Satchel finds the text box you're typing in
-and reads the text already in it and where your cursor is, so it can put the snippet in the right
-place. Satchel doesn't save, collect or share that text or anything else on your screen, and it
+<h2>Auto-paste</h2>
+<p>Auto-paste (called direct paste before version 1.2) uses Android's accessibility service to put a
+snippet you tap straight into the text box you're typing in. It's off until you turn it on, and Satchel explains it and asks you first.</p>
+<p>When you tap a snippet or a picture in the bubble, and only then, Satchel finds the text box
+you're typing in. For a snippet, it reads the text already in it and where your cursor is, so it can
+put the snippet in the right place. For a picture, it copies the picture and asks the text box to
+paste it; on Android 13 and later, where the text box doesn't offer Paste or refuses it, Satchel sends Paste
+through the keyboard's connection to it, which it doesn't use to read or change any text. Satchel
+doesn't save, collect or share what's in the text box or anything else on your screen, and it
 doesn't watch what you type.</p>
-<p>With Satchel Pro, Satchel also checks which app is open when you tap the bubble or a snippet. It
-reads the app's name (its package name, such as <code>com.android.chrome</code>) and nothing else
-about the app. That lets the bubble open the folder you chose for that app and show the snippets
-you paste there most. The only thing kept is the count described under "What Satchel stores".</p>
-<p>You can turn direct paste off at any time in Android's Accessibility settings.</p>
+<p>With Satchel Pro, Satchel also checks which app is open when you tap the bubble, a snippet or a
+picture. It reads the app's name (its package name, such as <code>com.android.chrome</code>) and
+nothing else about the app. That lets the bubble open the folder you chose for that app and show
+the snippets you paste there most, and lets that app open a picture you paste: Satchel lets that
+one app read that one picture for 10 minutes, or until your next picture paste. If the picture
+doesn't go in, the app's permission is taken back at once and the picture stays copied, for you to
+paste or share. The only thing kept is the count described under "What Satchel stores", which counts
+snippets, not pictures.</p>
+<p>You can turn auto-paste off at any time in Android's Accessibility settings.</p>
 
 <h2>Auto-save copied text</h2>
 <p>Auto-save (Satchel Pro) saves text you copy in other apps as a new snippet. It's off until you
 turn it on, and Satchel explains it and asks you first. It uses a second accessibility service of
-its own, separate from direct paste's.</p>
+its own, separate from auto-paste's.</p>
 <p>While auto-save is on, Satchel watches all your apps for signs that something was copied: a tap
 on Copy or Cut, Android's "copied" preview, and short on-screen messages or announcements that say
 something was copied. To spot them, it reads the label of what you tap (never what's typed in a text
@@ -120,24 +139,29 @@ list, and to name the app the bubble is over. It keeps only the apps you tick, a
 the list anywhere.</p>
 
 <h2>Satchel Pro and purchases</h2>
-<p>Satchel Pro is a one-time purchase made through Google Play. Google handles the payment under
+<p>Satchel Pro is bought through Google Play: once, or as a monthly plan that renews until you
+cancel it in Google Play. Google handles the payment under
 <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Satchel never sees your
 card or other payment details.</p>
 <p>Satchel asks the Play Store app on your phone whether Satchel Pro has been bought with your
-Google account, and keeps the answer on your phone so Pro works offline. Reinstall Satchel or move
-to a new phone, and the same Google account brings Pro back.</p>
+Google account, and keeps the answer on your phone so Pro works offline. For a monthly plan it
+also keeps when the plan began, whether it renews and, during a free trial, when the trial ends.
+Reinstall Satchel or move to a new phone, and the same Google account brings Pro back.</p>
+<p>During a free trial, if you allow notifications, Satchel reminds you the day before the trial
+ends. The reminder is made on your phone; nothing is sent.</p>
 <p>Google Play gives me a record of each order (such as its number, date, price and country) so I
 can deal with refunds. It doesn't give me your payment details.</p>
 
 <h2>The clipboard</h2>
 <ul>
-  <li>When you copy or paste a snippet, Satchel puts it on your clipboard.</li>
-  <li>After a direct paste, Satchel clears the snippet from Android's clipboard again. A keyboard
+  <li>When you copy or paste a snippet or a picture, Satchel puts it on your clipboard.</li>
+  <li>After an auto-paste, Satchel clears the snippet or picture from Android's clipboard again. A keyboard
     that keeps its own clipboard history, such as Samsung Keyboard, may still show it. If the
     paste didn't work, or you chose Copy, the snippet stays on the clipboard for you to
     paste.</li>
-  <li>Satchel reads the clipboard only when you tap the Save copied widget, or, with auto-save on,
-    after it notices a copy, to save what you copied. On Android 12 and later, Android shows a
+  <li>Satchel reads the clipboard only when you tap Save copied (the widget, or the button in the
+    bubble), or, with auto-save on, after it notices a copy, to save what you copied. Save copied
+    can save a copied picture (Satchel Pro); auto-save saves only text. On Android 12 and later, Android shows a
     notice when this happens.</li>
   <li>If something was copied as sensitive, such as a password from a password manager, Satchel
     doesn't save it. Auto-save also never saves what is copied in your password manager (your
@@ -145,17 +169,17 @@ can deal with refunds. It doesn't give me your payment details.</p>
 </ul>
 
 <h2>What others can see</h2>
-<p>The bubble and the home-screen widgets show your snippets on screen. Widgets show their titles
-and the start of their text. Anyone who can see your screen can see them.</p>
+<p>The bubble and the home-screen widgets show your snippets on screen, and the bubble shows your
+pictures. Widgets show only text snippets: their titles and the start of their text. Anyone who can see your screen can see them.</p>
 <p>Settings → Privacy and backup can keep Satchel and the bubble's list out of screenshots, screen
 recordings and the Recents screen. Widgets still show on your home screen.</p>
 
 <h2>Permissions</h2>
 <ul>
   <li><strong>Display over other apps:</strong> shows the bubble.</li>
-  <li><strong>Notifications and foreground service:</strong> keep the bubble running and show its
-    notification.</li>
-  <li><strong>Accessibility:</strong> direct paste and auto-save, each a service of its own, and
+  <li><strong>Notifications and foreground service:</strong> keep the bubble running and show
+    notifications.</li>
+  <li><strong>Accessibility:</strong> auto-paste and auto-save, each a service of its own, and
     each only if you turn it on.</li>
   <li><strong>Google Play billing:</strong> lets you buy Satchel Pro through the Play Store.</li>
   <li><strong>View network state:</strong> added by Google Play's billing library, which uses it to
@@ -166,18 +190,20 @@ makes the connection itself.</p>
 
 <h2>Backups</h2>
 <p><strong>Android's backup.</strong> If backup is turned on for your phone's Google account,
-Android may include Satchel's data in it (your snippets and settings and, with Satchel Pro, the
+Android may include Satchel's data in it (your snippets, settings and Time saved numbers and, with Satchel Pro, the
 apps chosen for each folder and the count of what you pasted where), and may copy it to a new
-phone when you set one up. This backup is made by Android and kept in your Google account under
+phone when you set one up. Pictures are left out of it: after such a restore, a picture snippet is
+there without its picture until you pick it again or import a file you exported. This backup is made by Android and kept in your Google account under
 Google's terms. On Android 9 and later, when your phone has a screen lock, it's end-to-end
 encrypted. I can't access it. You can turn it off in your phone's backup settings.</p>
 <p><strong>Files you export.</strong> Settings → Privacy and backup → Export saves your snippets to
 a file in a place you choose, such as your Downloads folder or Google Drive. You can protect the file with a
 password. If you forget the password, the file can't be opened, and I can't recover it. A file
 without a password can be read by anyone who can open it. The file includes the order you put your folders in and the apps you
-chose for each folder. It doesn't include the count of what you pasted where.</p>
+chose for each folder, and your pictures if you choose to include them, protected by the same
+password if you set one. It doesn't include the count of what you pasted where, or your Time saved numbers.</p>
 <p><strong>Folders you share.</strong> With Satchel Pro, "Share as file" on a folder makes a file of
-that folder's snippets (their text, titles, tags and dates) and hands it to the app you pick, such
+that folder's snippets (their text, titles, tags and dates, and its pictures) and hands it to the app you pick, such
 as your email or chat app. It has no password: anyone who gets the file can read it. Your pins,
 your usage, your other folders and the folder's apps aren't in it.</p>
 
@@ -200,8 +226,10 @@ Satchel over the internet.</p>
 
 <h2>Deleting your data</h2>
 <ul>
-  <li>Delete a snippet in Satchel, and it's gone from your phone.</li>
-  <li>Settings → Pasting → Forget erases the count of what you pasted where. The switch above it
+  <li>Delete a snippet in Satchel, and it's gone from your phone. A deleted picture's file is kept a
+    little while so Undo can bring it back, and removed the first time Satchel starts once a day has
+    passed.</li>
+  <li>Settings → Pasting → Clear most used erases the count of what you pasted where. The switch above it
     stops Satchel keeping one.</li>
   <li>Uninstalling Satchel, or clearing its storage in Android's app settings, deletes everything
     Satchel stored on your phone.</li>

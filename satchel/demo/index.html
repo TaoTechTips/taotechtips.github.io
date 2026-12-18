@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Rental application</title>
+<style>
+  :root {
+    --ink: #1c1b1f; --muted: #5f5b66; --line: #dcd8e0; --bg: #f6f4f8;
+    --card: #ffffff; --accent: #6b4fbb; --accent-soft: #efeafb; --ok: #1e7a4a; --warn: #9a5b00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { padding: 8px 4px 16px; }
+  .brand { font-weight: 700; color: var(--accent); letter-spacing: .04em; font-size: 14px; }
+  h1 { margin: 4px 0 4px; font-size: 24px; }
+  header p { margin: 0; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 16px; margin-bottom: 14px;
+  }
+  .card h2 { font-size: 16px; margin: 0 0 4px; }
+  .card .hint { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
+  input, textarea {
+    width: 100%; font: inherit; color: inherit; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 12px;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+  .drop {
+    border: 2px dashed var(--line); border-radius: 14px; background: #faf9fc;
+    min-height: 150px; display: grid; place-items: center; text-align: center;
+    padding: 16px; transition: background .15s, border-color .15s;
+  }
+  .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop .icon { font-size: 30px; line-height: 1; }
+  .drop strong { display: block; margin-top: 8px; }
+  .drop span { color: var(--muted); font-size: 14px; }
+
+  .progress { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; font-size: 14px; font-weight: 600; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+  .progress.met { color: var(--ok); }
+  .progress.met .dots i.on { background: var(--ok); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .shot {
+    position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+    background: #eee; animation: pop .25s ease-out;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot .cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 6px;
+    font-size: 11px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6));
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .shot button {
+    position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%;
+    border: none; background: rgba(0,0,0,.55); color: #fff; font-size: 14px; line-height: 26px; padding: 0;
+  }
+  .slot {
+    aspect-ratio: 1; border-radius: 10px; border: 2px dashed var(--line);
+    display: grid; place-items: center; color: var(--muted); font-size: 12px; text-align: center; padding: 4px;
+  }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .link-btn {
+    background: none; border: none; color: var(--accent); font: inherit; font-size: 14px;
+    font-weight: 600; padding: 8px 0 0; cursor: pointer;
+  }
+  .need { margin: 0 0 10px; color: var(--warn); font-size: 14px; text-align: center; min-height: 1.4em; }
+  button.submit {
+    width: 100%; font: inherit; font-weight: 700; color: #fff; background: var(--accent);
+    border: none; border-radius: 12px; padding: 14px; cursor: pointer;
+  }
+  button.submit:disabled { background: #bdb5d3; cursor: default; }
+  .thanks { display: none; text-align: center; padding: 40px 16px; }
+  .thanks .tick { font-size: 48px; }
+  .thanks p { color: var(--muted); }
+  .done .thanks { display: block; }
+  .done form, .done header { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">MAPLE COURT HOMES</div>
+    <h1>Rental application</h1>
+    <p>Apartment 4B · Takes about two minutes.</p>
+  </header>
+
+  <form id="form" autocomplete="off" novalidate>
+    <section class="card">
+      <h2>Your details</h2>
+      <label for="name">Full name</label>
+      <input id="name" type="text">
+      <label for="email">Email</label>
+      <input id="email" type="email" inputmode="email">
+      <label for="phone">Phone</label>
+      <input id="phone" type="tel" inputmode="tel">
+      <label for="address">Current address</label>
+      <input id="address" type="text">
+      <label for="employer">Employer and job title</label>
+      <input id="employer" type="text">
+    </section>
+
+    <section class="card">
+      <h2>Documents</h2>
+      <p class="hint">At least 3: the front and back of your ID, and a recent payslip.</p>
+      <div class="drop" id="drop" aria-label="Drop documents here">
+        <div>
+          <div class="icon" aria-hidden="true">⬆︎</div>
+          <strong>Drag your documents here</strong>
+          <span>or choose files</span>
+        </div>
+      </div>
+      <div class="progress" id="progress">
+        <div class="dots" id="dots"><i></i><i></i><i></i></div>
+        <span id="count">0 of 3 documents</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <button type="button" class="link-btn" id="choose">Choose files</button>
+      <input id="file" type="file" accept="image/*" multiple hidden>
+    </section>
+
+    <section class="card">
+      <h2>About you</h2>
+      <label for="about">Tell the landlord a little about yourself</label>
+      <textarea id="about"></textarea>
+    </section>
+
+    <p class="need" id="need">Add 3 more documents to submit</p>
+    <button class="submit" id="submit" type="submit" disabled>Submit application</button>
+  </form>
+
+  <div class="thanks">
+    <div class="tick">✅</div>
+    <h1>Application sent</h1>
+    <p id="thanksText">The landlord will reply within two working days.</p>
+  </div>
+</main>
+
+<script>
+  // Demo page for a screen recording: nothing is sent anywhere, the documents stay in the page.
+  const NEED = 3;
+  const drop = document.getElementById('drop');
+  const grid = document.getElementById('grid');
+  const fileInput = document.getElementById('file');
+  const photos = [];
+
+  function render() {
+    grid.replaceChildren();
+    photos.forEach((p, i) => {
+      const d = document.createElement('div');
+      d.className = 'shot';
+      const img = new Image();
+      img.src = p.url; img.alt = p.name;
+      const cap = document.createElement('div');
+      cap.className = 'cap'; cap.textContent = p.name;
+      const x = document.createElement('button');
+      x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Remove ' + p.name);
+      x.onclick = () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); render(); };
+      d.append(img, cap, x);
+      grid.append(d);
+    });
+    for (let i = photos.length; i < NEED; i++) {
+      const s = document.createElement('div');
+      s.className = 'slot';
+      s.textContent = ['ID front', 'ID back', 'Payslip'][i];
+      grid.append(s);
+    }
+    const n = photos.length;
+    document.querySelectorAll('#dots i').forEach((dot, i) => dot.classList.toggle('on', i < n));
+    document.getElementById('count').textContent =
+      n >= NEED ? `✓ ${n} documents added` : `${n} of ${NEED} documents`;
+    document.getElementById('progress').classList.toggle('met', n >= NEED);
+    const left = NEED - n;
+    document.getElementById('need').textContent =
+      left > 0 ? `Add ${left} more document${left === 1 ? '' : 's'} to submit` : '';
+    document.getElementById('submit').disabled = left > 0;
+  }
+
+  function add(files) {
+    let added = false;
+    for (const f of files) {
+      if (!f || !f.type.startsWith('image/')) continue;
+      photos.push({ url: URL.createObjectURL(f), name: f.name || 'photo' });
+      added = true;
+    }
+    if (added) render();
+    return added;
+  }
+
+  function images(dt) {
+    if (!dt) return [];
+    const out = [...(dt.files || [])].filter(f => f.type.startsWith('image/'));
+    if (out.length) return out;
+    return [...(dt.items || [])]
+      .filter(it => it.kind === 'file' && it.type.startsWith('image/'))
+      .map(it => it.getAsFile());
+  }
+
+  // The whole page takes the drag, so a drop a little off the box still lands.
+  ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => {
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    drop.classList.add('over');
+  }));
+  ['dragleave', 'dragend'].forEach(t => document.addEventListener(t, e => {
+    if (t === 'dragend' || !e.relatedTarget) drop.classList.remove('over');
+  }));
+  document.addEventListener('drop', e => {
+    const files = images(e.dataTransfer);
+    drop.classList.remove('over');
+    if (!files.length && e.target.matches('input, textarea')) return; // text drops: the browser's
+    e.preventDefault();
+    add(files);
+  });
+
+  // A picture pasted anywhere outside a text field is added too.
+  document.addEventListener('paste', e => {
+    const files = images(e.clipboardData);
+    if (files.length) { e.preventDefault(); add(files); }
+  });
+
+  document.getElementById('choose').onclick = () => fileInput.click();
+  fileInput.onchange = () => { add(fileInput.files); fileInput.value = ''; };
+
+  document.getElementById('form').onsubmit = e => {
+    e.preventDefault();
+    if (photos.length < NEED) return;
+    const name = document.getElementById('name').value.trim().split(/\s+/)[0];
+    document.getElementById('thanksText').textContent =
+      `Thanks${name ? ', ' + name : ''}. ${photos.length} documents attached. The landlord will reply within two working days.`;
+    document.body.classList.add('done');
+    window.scrollTo(0, 0);
+  };
+
+  render();
+</script>
+</body>
+</html>
